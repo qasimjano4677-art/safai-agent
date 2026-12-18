@@ -30,7 +30,7 @@ districts = sorted({c.report.location.district for c in all_c if c.report.locati
 district = st.selectbox("District", ["All"] + districts)
 shown = [c for c in all_c if c.status in chosen
          and (district == "All" or (c.report.location and c.report.location.district == district))]
-ui.show_map(shown, height=480)
+ui.show_map(shown, height=480, key="map_area")
 st.caption(f"{len(shown)} reports shown. Black pins are overdue (not cleaned within "
            f"{tracker.get_settings().escalation_hours} hours).")
 

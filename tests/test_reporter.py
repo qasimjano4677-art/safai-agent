@@ -209,3 +209,12 @@ def test_verify_cleanup(monkeypatch):
     assert seen["size"][0] > seen["size"][1]  # side-by-side image
     with pytest.raises(InvalidImageError):
         reporter.verify_cleanup("", make_image())
+
+
+def test_district_from_display_name_when_fields_unclear():
+    data = {"display_name": "Susan Road, Madina Town, Faisalabad, Punjab, 38000, Pakistan",
+            "address": {"suburb": "Madina Town", "county": "Faisalabad Sadar Tehsil", "state": "Punjab"}}
+    loc = geo._build(31.41, 73.11, LocationSource.MANUAL, data)
+    assert loc.district == "Faisalabad"
+    division = {"address": {"state_district": "Lahore Division"}, "display_name": "x"}
+    assert geo._build(31.5, 74.3, LocationSource.MANUAL, division).district == "Lahore"

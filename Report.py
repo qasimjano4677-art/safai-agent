@@ -38,34 +38,33 @@ landmark = st.text_input("Nearby landmark or address", autocomplete="off",
                          placeholder="e.g. Near Jinnah Colony Park, Faisalabad", max_chars=200)
 
 # ---------------------------------------------------------------- 3. details
+# A form reads every box at the moment Submit is pressed, so values filled in by
+# browser autofill are picked up too (outside a form, Streamlit only sees typed text).
 st.subheader("3. Your details")
-name = st.text_input("Your name", max_chars=80, autocomplete="off")
-phone_raw = st.text_input("Mobile number", placeholder="03001234567", autocomplete="off",
-                          help="Type it in; browser autofill may not be picked up.")
-phone, phone_error = None, None
-if phone_raw:
+with st.form("details", border=False):
+    name = st.text_input("Your name", max_chars=80)
+    phone_raw = st.text_input("Mobile number", placeholder="03001234567")
+    email = st.text_input("Email for updates (optional)", placeholder="you@example.com", max_chars=120)
+    confirm = st.checkbox("I confirm this photo is of a public place and I took it myself.")
+    st.caption("🔒 Your name and number go only to the department in the complaint. "
+               "They never appear on the public map.")
+    submit = st.form_submit_button("🚀 Submit report", type="primary", width="stretch")
+
+phone = None
+if phone_raw.strip():
     try:
         phone = normalize_pk_phone(phone_raw)
-    except ValueError as exc:
-        phone_error = str(exc)
-        st.error(phone_error)
-email = st.text_input("Email for updates (optional)", placeholder="you@example.com", max_chars=120,
-                      autocomplete="off")
-confirm = st.checkbox("I confirm this photo is of a public place and I took it myself.")
-st.caption("🔒 Your name and number go only to the department in the complaint. "
-           "They never appear on the public map.")
-
+    except ValueError:
+        phone = None
 missing = [label for ok, label in (
-    (bool(image_bytes), "a photo (step 1; if uploading from a phone, wait until the photo preview appears)"),
+    (bool(image_bytes), "a photo (step 1; on a phone, wait until the photo preview appears)"),
     (len(name.strip()) >= 2, "your name"),
     (bool(phone), "a valid mobile number like 03001234567"),
     (confirm, "the confirmation tick"),
 ) if not ok]
-submit = st.button("🚀 Submit report", type="primary", width="stretch")
 if submit and missing:
     st.warning("Almost there! Please add: " + "; ".join(missing) + ".")
     submit = False
-
 
 def run(bytes_: bytes) -> PipelineResult:
     try:
@@ -119,7 +118,7 @@ if result is not None:
             st.toast("Marked as sent. Thank you!")
         loc = c.report.location
         if loc:
-            ui.show_map([c], center=(loc.lat, loc.lon), highlight_id=c.tracking_id, height=300)
+            ui.show_map([c], center=(loc.lat, loc.lon), highlight_id=c.tracking_id, height=300, key="map_report")
         st.page_link("pages/1_Track_Complaint.py", label="Track this complaint →", icon="🔎",
                      query_params={"id": c.tracking_id})
         if st.button("Report another spot", width="stretch"):

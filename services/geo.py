@@ -102,7 +102,15 @@ def _build(lat: float, lon: float, source: LocationSource, data: Optional[dict])
     if not data:
         return GeoLocation(lat=lat, lon=lon, source=source)
     addr = data.get("address") or {}
-    district = normalize_district(_first(addr, "state_district", "county", "city", "town"))
+    district = None
+    for key in ("county", "state_district", "district", "city", "town", "municipality", "city_district"):
+        district = normalize_district(addr.get(key))
+        if district:
+            break
+    if not district:  # last resort: any district name inside the full address text
+        text = str(data.get("display_name") or "").lower()
+        district = next((d for d in sorted(PUNJAB_DISTRICTS, key=len, reverse=True)
+                         if re.search(rf"\b{re.escape(d.lower())}\b", text)), None)
     tehsil = _first(addr, "county", "municipality")
     return GeoLocation(
         lat=lat, lon=lon, source=source,

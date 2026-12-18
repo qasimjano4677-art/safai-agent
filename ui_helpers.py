@@ -113,13 +113,14 @@ def location_picker(key: str) -> Optional[GeoLocation]:
     return loc
 
 
-def show_map(complaints: list[Complaint], center=None, highlight_id=None, height: int = 320) -> None:
+def show_map(complaints: list[Complaint], center=None, highlight_id=None, height: int = 320,
+             key: str = "map") -> None:
     from streamlit_folium import st_folium
 
     from services.map_utils import build_map
 
     st_folium(build_map(complaints, center=center, highlight_id=highlight_id), height=height,
-              use_container_width=True, returned_objects=[], key=f"map_{highlight_id or 'all'}_{len(complaints)}")
+              use_container_width=True, returned_objects=[], key=key)
 
 
 def handoff_buttons(c: Complaint) -> None:

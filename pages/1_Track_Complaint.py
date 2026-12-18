@@ -65,7 +65,8 @@ def card(c: Complaint, key: str) -> None:
 
     loc = c.report.location
     if loc:
-        ui.show_map([c], center=(loc.lat, loc.lon), highlight_id=c.tracking_id, height=280)
+        ui.show_map([c], center=(loc.lat, loc.lon), highlight_id=c.tracking_id, height=280,
+                    key=f"map_track_{key}")
 
 
 tab_id, tab_phone = st.tabs(["By tracking ID", "By mobile number"])
