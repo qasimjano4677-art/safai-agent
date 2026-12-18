@@ -34,13 +34,14 @@ st.caption("Tip: photos sent through WhatsApp lose their location. Use the camer
 # ---------------------------------------------------------------- 2. location
 st.subheader("2. Location")
 browser_loc = ui.location_picker("report")
-landmark = st.text_input("Nearby landmark or address",
+landmark = st.text_input("Nearby landmark or address", autocomplete="off",
                          placeholder="e.g. Near Jinnah Colony Park, Faisalabad", max_chars=200)
 
 # ---------------------------------------------------------------- 3. details
 st.subheader("3. Your details")
-name = st.text_input("Your name", max_chars=80)
-phone_raw = st.text_input("Mobile number", placeholder="03001234567")
+name = st.text_input("Your name", max_chars=80, autocomplete="off")
+phone_raw = st.text_input("Mobile number", placeholder="03001234567", autocomplete="off",
+                          help="Type it in; browser autofill may not be picked up.")
 phone, phone_error = None, None
 if phone_raw:
     try:
@@ -48,7 +49,8 @@ if phone_raw:
     except ValueError as exc:
         phone_error = str(exc)
         st.error(phone_error)
-email = st.text_input("Email for updates (optional)", placeholder="you@example.com", max_chars=120)
+email = st.text_input("Email for updates (optional)", placeholder="you@example.com", max_chars=120,
+                      autocomplete="off")
 confirm = st.checkbox("I confirm this photo is of a public place and I took it myself.")
 st.caption("🔒 Your name and number go only to the department in the complaint. "
            "They never appear on the public map.")
