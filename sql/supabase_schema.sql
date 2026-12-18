@@ -27,3 +27,6 @@ create index if not exists idx_complaints_created_at   on public.complaints(crea
 -- Lock the table: only server-side code with the secret (service_role) key can read/write.
 alter table public.complaints enable row level security;
 -- Intentionally NO policies for anon/public users.
+
+grant usage on schema public to service_role;
+grant select, insert, update, delete on table public.complaints to service_role;
