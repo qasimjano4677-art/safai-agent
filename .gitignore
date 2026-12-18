@@ -1,0 +1,15 @@
+# Secrets: NEVER commit these
+.streamlit/secrets.toml
+.env
+
+# Local data
+*.db
+*.db-wal
+*.db-shm
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/

@@ -1,0 +1,32 @@
+# Runs Safai Agent's follow-up jobs every morning: overdue reminders + department digests.
+# Free on public repos. Add these in GitHub -> repo Settings -> Secrets and variables -> Actions:
+#   SUPABASE_URL, SUPABASE_KEY, SMTP_USER, SMTP_PASSWORD, DEMO_DEPARTMENT_EMAIL, APP_BASE_URL
+# (It only works with Supabase storage: SQLite lives inside the Streamlit app, not here.)
+name: Daily jobs
+
+on:
+  schedule:
+    - cron: "0 3 * * *"   # 03:00 UTC = 08:00 Pakistan time
+  workflow_dispatch: {}   # adds a "Run workflow" button for testing
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m scripts.run_daily_jobs
+        env:
+          STORAGE_BACKEND: supabase
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          DEMO_MODE: "true"
+          DEMO_DEPARTMENT_EMAIL: ${{ secrets.DEMO_DEPARTMENT_EMAIL }}
+          APP_BASE_URL: ${{ secrets.APP_BASE_URL }}

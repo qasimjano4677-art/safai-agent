@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest>=8
+piexif>=1.1
+black

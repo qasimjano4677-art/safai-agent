@@ -1,0 +1,422 @@
+[
+  {
+    "id": "suthra-punjab-1139",
+    "name": "Suthra Punjab Helpline (Local Government & Community Development Department)",
+    "district": "Punjab",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": "https://punjab.gov.pk/node/6409",
+    "verified": true
+  },
+  {
+    "id": "lg-attock",
+    "name": "Attock Sanitation (Suthra Punjab, via 1139)",
+    "district": "Attock",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-bahawalnagar",
+    "name": "Bahawalnagar Sanitation (Suthra Punjab, via 1139)",
+    "district": "Bahawalnagar",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "bwmc-bahawalpur",
+    "name": "Bahawalpur Waste Management Company (BWMC)",
+    "district": "Bahawalpur",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-bhakkar",
+    "name": "Bhakkar Sanitation (Suthra Punjab, via 1139)",
+    "district": "Bhakkar",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-chakwal",
+    "name": "Chakwal Sanitation (Suthra Punjab, via 1139)",
+    "district": "Chakwal",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-chiniot",
+    "name": "Chiniot Sanitation (Suthra Punjab, via 1139)",
+    "district": "Chiniot",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-dera-ghazi-khan",
+    "name": "Dera Ghazi Khan Sanitation (Suthra Punjab, via 1139)",
+    "district": "Dera Ghazi Khan",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "fwmc-faisalabad",
+    "name": "Faisalabad Waste Management Company (FWMC)",
+    "district": "Faisalabad",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "gwmc-gujranwala",
+    "name": "Gujranwala Waste Management Company (GWMC)",
+    "district": "Gujranwala",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-gujrat",
+    "name": "Gujrat Sanitation (Suthra Punjab, via 1139)",
+    "district": "Gujrat",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-hafizabad",
+    "name": "Hafizabad Sanitation (Suthra Punjab, via 1139)",
+    "district": "Hafizabad",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-jhang",
+    "name": "Jhang Sanitation (Suthra Punjab, via 1139)",
+    "district": "Jhang",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-jhelum",
+    "name": "Jhelum Sanitation (Suthra Punjab, via 1139)",
+    "district": "Jhelum",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-kasur",
+    "name": "Kasur Sanitation (Suthra Punjab, via 1139)",
+    "district": "Kasur",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-khanewal",
+    "name": "Khanewal Sanitation (Suthra Punjab, via 1139)",
+    "district": "Khanewal",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-khushab",
+    "name": "Khushab Sanitation (Suthra Punjab, via 1139)",
+    "district": "Khushab",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-kot-addu",
+    "name": "Kot Addu Sanitation (Suthra Punjab, via 1139)",
+    "district": "Kot Addu",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lwmc-lahore",
+    "name": "Lahore Waste Management Company (LWMC)",
+    "district": "Lahore",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-layyah",
+    "name": "Layyah Sanitation (Suthra Punjab, via 1139)",
+    "district": "Layyah",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-lodhran",
+    "name": "Lodhran Sanitation (Suthra Punjab, via 1139)",
+    "district": "Lodhran",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-mandi-bahauddin",
+    "name": "Mandi Bahauddin Sanitation (Suthra Punjab, via 1139)",
+    "district": "Mandi Bahauddin",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-mianwali",
+    "name": "Mianwali Sanitation (Suthra Punjab, via 1139)",
+    "district": "Mianwali",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "mwmc-multan",
+    "name": "Multan Waste Management Company (MWMC)",
+    "district": "Multan",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-murree",
+    "name": "Murree Sanitation (Suthra Punjab, via 1139)",
+    "district": "Murree",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-muzaffargarh",
+    "name": "Muzaffargarh Sanitation (Suthra Punjab, via 1139)",
+    "district": "Muzaffargarh",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-nankana-sahib",
+    "name": "Nankana Sahib Sanitation (Suthra Punjab, via 1139)",
+    "district": "Nankana Sahib",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-narowal",
+    "name": "Narowal Sanitation (Suthra Punjab, via 1139)",
+    "district": "Narowal",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-okara",
+    "name": "Okara Sanitation (Suthra Punjab, via 1139)",
+    "district": "Okara",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-pakpattan",
+    "name": "Pakpattan Sanitation (Suthra Punjab, via 1139)",
+    "district": "Pakpattan",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-rahim-yar-khan",
+    "name": "Rahim Yar Khan Sanitation (Suthra Punjab, via 1139)",
+    "district": "Rahim Yar Khan",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-rajanpur",
+    "name": "Rajanpur Sanitation (Suthra Punjab, via 1139)",
+    "district": "Rajanpur",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "rwmc-rawalpindi",
+    "name": "Rawalpindi Waste Management Company (RWMC)",
+    "district": "Rawalpindi",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-sahiwal",
+    "name": "Sahiwal Sanitation (Suthra Punjab, via 1139)",
+    "district": "Sahiwal",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-sargodha",
+    "name": "Sargodha Sanitation (Suthra Punjab, via 1139)",
+    "district": "Sargodha",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-sheikhupura",
+    "name": "Sheikhupura Sanitation (Suthra Punjab, via 1139)",
+    "district": "Sheikhupura",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "swmc-sialkot",
+    "name": "Sialkot Waste Management Company (SWMC)",
+    "district": "Sialkot",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-talagang",
+    "name": "Talagang Sanitation (Suthra Punjab, via 1139)",
+    "district": "Talagang",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-taunsa",
+    "name": "Taunsa Sanitation (Suthra Punjab, via 1139)",
+    "district": "Taunsa",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-toba-tek-singh",
+    "name": "Toba Tek Singh Sanitation (Suthra Punjab, via 1139)",
+    "district": "Toba Tek Singh",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-vehari",
+    "name": "Vehari Sanitation (Suthra Punjab, via 1139)",
+    "district": "Vehari",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "lg-wazirabad",
+    "name": "Wazirabad Sanitation (Suthra Punjab, via 1139)",
+    "district": "Wazirabad",
+    "helpline": "1139",
+    "email": null,
+    "whatsapp": null,
+    "website": null,
+    "verified": false
+  }
+]
