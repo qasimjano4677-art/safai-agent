@@ -53,8 +53,16 @@ confirm = st.checkbox("I confirm this photo is of a public place and I took it m
 st.caption("🔒 Your name and number go only to the department in the complaint. "
            "They never appear on the public map.")
 
-ready = bool(image_bytes and len(name.strip()) >= 2 and phone and confirm)
-submit = st.button("🚀 Submit report", type="primary", disabled=not ready, width="stretch")
+missing = [label for ok, label in (
+    (bool(image_bytes), "a photo (step 1; if uploading from a phone, wait until the photo preview appears)"),
+    (len(name.strip()) >= 2, "your name"),
+    (bool(phone), "a valid mobile number like 03001234567"),
+    (confirm, "the confirmation tick"),
+) if not ok]
+submit = st.button("🚀 Submit report", type="primary", width="stretch")
+if submit and missing:
+    st.warning("Almost there! Please add: " + "; ".join(missing) + ".")
+    submit = False
 
 
 def run(bytes_: bytes) -> PipelineResult:
