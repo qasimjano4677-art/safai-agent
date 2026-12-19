@@ -56,6 +56,30 @@ h3 { font-size: 1.25rem !important; }
 code { color: var(--green-d) !important; background: var(--mint) !important; border-radius: 8px; }
 hr { border-color: var(--mint2) !important; }
 iframe { border-radius: 16px; }
+.safai-hero{position:relative;overflow:hidden;border-radius:22px;padding:26px 24px 24px;margin:4px 0 18px;
+ background:radial-gradient(ellipse at 85% 10%,rgba(74,222,128,.35),transparent 55%),
+ linear-gradient(135deg,#06331f 0%,#0b5a3a 55%,#0f9a68 100%);color:#fff;box-shadow:0 14px 34px rgba(6,51,31,.28);
+ animation:safaiIn .6s ease both}
+.safai-hero h1{color:#fff!important;font-size:2rem!important;margin:0 0 6px;letter-spacing:.02em}
+.safai-hero h1 span{color:#86efac}
+.safai-hero p{margin:0;color:rgba(255,255,255,.88);font-size:1.02rem}
+.safai-hero .steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.safai-hero .steps b{background:rgba(255,255,255,.12);border:1px solid rgba(134,239,172,.35);border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:600}
+.safai-hero .glow{position:absolute;right:-30px;bottom:-40px;font-size:120px;opacity:.12;animation:heroSpin 18s linear infinite}
+@keyframes heroSpin{to{transform:rotate(360deg)}}
+@keyframes safaiIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.safai-sec{display:flex;align-items:center;gap:12px;margin:22px 0 8px}
+.safai-sec .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;
+ background:linear-gradient(135deg,#12b07a,#0b7a52);color:#fff;font-weight:800;box-shadow:0 6px 14px rgba(15,154,104,.3)}
+.safai-sec .t{font-size:1.3rem;font-weight:800;color:#16302a}
+.safai-sec .u{color:#5f7a70;font-size:1rem;margin-left:auto;direction:rtl}
+.safai-id{border-radius:20px;padding:18px;text-align:center;margin:8px 0 14px;
+ background:linear-gradient(135deg,#e9fbf2,#d4f5e4);border:2px solid #34d399;box-shadow:0 10px 26px rgba(15,154,104,.18)}
+.safai-id small{color:#0b7a52;font-weight:700;letter-spacing:.12em}
+.safai-id div{font-size:1.7rem;font-weight:800;color:#06331f;letter-spacing:.06em;margin-top:4px}
+.safai-foot{margin-top:28px;border-radius:22px;padding:22px 20px;text-align:center;
+ background:linear-gradient(135deg,#06331f,#0b5a3a);color:rgba(255,255,255,.85);font-size:.85rem;line-height:1.6}
+.safai-foot b{color:#86efac}
 </style>
 <div class="safai-brand"><span class="dot">♻</span>Safai<b>Agent</b></div>
 """
@@ -65,31 +89,31 @@ def apply_theme() -> None:
     """Inject the shared theme (call once per page run)."""
     st.markdown(_CSS, unsafe_allow_html=True)
 
-_HERO = """
-<style>
-.safai-hero{position:relative;overflow:hidden;border-radius:22px;padding:28px 24px 26px;margin:4px 0 18px;
- background:radial-gradient(ellipse at 85% 10%,rgba(74,222,128,.35),transparent 55%),
- linear-gradient(135deg,#06331f 0%,#0b5a3a 55%,#0f9a68 100%);color:#fff;box-shadow:0 14px 34px rgba(6,51,31,.28)}
-.safai-hero h1{color:#fff!important;font-size:2rem!important;margin:0 0 6px;letter-spacing:.02em}
-.safai-hero h1 span{color:#86efac}
-.safai-hero p{margin:0;color:rgba(255,255,255,.88);font-size:1.02rem}
-.safai-hero .steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.safai-hero .steps b{background:rgba(255,255,255,.12);border:1px solid rgba(134,239,172,.35);
- border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:600}
-.safai-hero .glow{position:absolute;right:-30px;bottom:-40px;font-size:120px;opacity:.12;animation:heroSpin 18s linear infinite}
-@keyframes heroSpin{to{transform:rotate(360deg)}}
-.safai-foot{margin-top:28px;border-radius:22px;padding:22px 20px;text-align:center;
- background:linear-gradient(135deg,#06331f,#0b5a3a);color:rgba(255,255,255,.85);font-size:.85rem;line-height:1.6}
-.safai-foot b{color:#86efac}
-</style>
-<div class="safai-hero"><div class="glow">♻</div>
-<h1>♻️ Safai <span>Agent</span></h1>
-<p>Report garbage in your area in 1 minute. AI does the rest.</p>
-<div class="steps"><b>📸 Photo</b><b>🤖 AI complaint</b><b>📨 Emailed</b><b>📍 Tracked until clean</b></div>
-</div>
-"""
+
+def page_header(title: str, subtitle: str, accent: str = "", steps: tuple[str, ...] = ()) -> None:
+    """Dark green banner at the top of a page."""
+    import html as _h
+
+    chips = "".join(f"<b>{_h.escape(x)}</b>" for x in steps)
+    st.markdown(
+        f"<div class='safai-hero'><div class='glow'>♻</div><h1>{_h.escape(title)} <span>{_h.escape(accent)}</span></h1>"
+        f"<p>{_h.escape(subtitle)}</p>" + (f"<div class='steps'>{chips}</div>" if chips else "") + "</div>",
+        unsafe_allow_html=True)
 
 
 def hero() -> None:
-    """Dark green header banner for the Report page."""
-    st.markdown(_HERO, unsafe_allow_html=True)
+    """Report page banner."""
+    page_header("♻️ Safai", "Report garbage in your area in 1 minute. AI does the rest.", "Agent",
+                ("📸 Photo", "🤖 AI complaint", "📨 Emailed", "📍 Tracked until clean"))
+
+
+def section(number: int, title: str, urdu: str = "") -> None:
+    """Numbered section title with a green circle."""
+    st.markdown(f"<div class='safai-sec'><span class='n'>{number}</span><span class='t'>{title}</span>"
+                f"<span class='u'>{urdu}</span></div>", unsafe_allow_html=True)
+
+
+def tracking_card(tracking_id: str) -> None:
+    """Highlighted tracking ID."""
+    st.markdown(f"<div class='safai-id'><small>YOUR TRACKING ID</small><div>{tracking_id}</div></div>",
+                unsafe_allow_html=True)

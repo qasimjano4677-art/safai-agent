@@ -12,11 +12,12 @@ from core.utils import normalize_pk_phone
 
 ui.setup_page("Report")
 
-from ui_theme import hero
+from ui_theme import hero, section, tracking_card
+
 hero()
 
 # ---------------------------------------------------------------- 1. photo
-st.subheader("1. Photo")
+section(1, "Photo", "تصویر")
 source = st.radio("Photo source", ["Upload", "Camera"], horizontal=True, label_visibility="collapsed")
 upload = (st.file_uploader("Photo of the garbage", type=["jpg", "jpeg", "png", "webp", "heic"])
           if source == "Upload" else st.camera_input("Take a photo of the garbage"))
@@ -31,7 +32,7 @@ if image_bytes:
 st.caption("Tip: photos sent through WhatsApp lose their location. Use the camera or tap 'Use my location'.")
 
 # ---------------------------------------------------------------- 2. location
-st.subheader("2. Location")
+section(2, "Location", "مقام")
 browser_loc = ui.location_picker("report")
 landmark = st.text_input("Nearby landmark or address", autocomplete="off",
                          placeholder="e.g. Near Jinnah Colony Park, Faisalabad", max_chars=200)
@@ -39,7 +40,7 @@ landmark = st.text_input("Nearby landmark or address", autocomplete="off",
 # ---------------------------------------------------------------- 3. details
 # A form reads every box at the moment Submit is pressed, so values filled in by
 # browser autofill are picked up too (outside a form, Streamlit only sees typed text).
-st.subheader("3. Your details")
+section(3, "Your details", "آپ کی معلومات")
 with st.form("details", border=False):
     name = st.text_input("Your name", max_chars=80)
     phone_raw = st.text_input("Mobile number", placeholder="03001234567")
@@ -95,6 +96,10 @@ if result is not None:
                     f"(👍 {c.upvotes} neighbours). Tracking ID below.")
         else:
             st.success("Your complaint is registered. Save this tracking ID:")
+            if st.session_state.get("safai_celebrated") != c.tracking_id:
+                st.session_state["safai_celebrated"] = c.tracking_id
+                st.balloons()
+        tracking_card(c.tracking_id)
         st.code(c.tracking_id, language=None)
         if result.dispatched:
             demo = " (demo mode: sent to the team's test inbox)" if get_settings().demo_mode else ""

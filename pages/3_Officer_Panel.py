@@ -15,7 +15,9 @@ from core.utils import mask_phone
 from services import mailer
 
 ui.setup_page("Officer panel")
-st.title("🧑‍💼 Officer panel")
+from ui_theme import page_header
+
+page_header("🧑‍💼 Officer", "Update status, send reminders and digests.", "panel")
 st.info("Demo panel: in real life the department works from the emails Safai Agent sends.")
 
 settings = get_settings()

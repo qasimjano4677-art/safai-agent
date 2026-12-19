@@ -12,7 +12,9 @@ from core.schemas import OPEN_STATUSES, ComplaintStatus
 from core.utils import haversine_m, normalize_pk_phone
 
 ui.setup_page("Area map")
-st.title("🗺️ Area map")
+from ui_theme import page_header
+
+page_header("🗺️ Area", "Every reported spot, live. Black pins are overdue.", "map")
 
 s = tracker.stats()
 open_count = sum(s["by_status"][st_.value] for st_ in OPEN_STATUSES)

@@ -115,9 +115,8 @@ def ai_unavailable_help(prefix: str) -> None:
 
 
 def footer() -> None:
-    st.markdown(
-        "<div class='safai-foot'><b>♻️ Safai Agent</b> · Cleaner streets, faster action<br>"
-        f"{html.escape(DISCLAIMER)}</div>", unsafe_allow_html=True)
+    st.markdown("<div class='safai-foot'><b>♻️ Safai Agent</b> · Cleaner streets, faster action<br>"
+                f"{html.escape(DISCLAIMER)}</div>", unsafe_allow_html=True)
 
 
 def badge(text: str, color: str) -> str:

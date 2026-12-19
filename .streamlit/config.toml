@@ -8,3 +8,6 @@ backgroundColor = "#FFFFFF"
 secondaryBackgroundColor = "#EFFAF4"
 textColor = "#16302A"
 font = "sans serif"
+
+[client]
+toolbarMode = "viewer"

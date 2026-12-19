@@ -10,7 +10,9 @@ from core.schemas import OPEN_STATUSES, Complaint
 from core.utils import normalize_pk_phone
 
 ui.setup_page("Track")
-st.title("🔎 Track a complaint")
+from ui_theme import page_header
+
+page_header("🔎 Track a", "Follow your complaint from report to cleanup.", "complaint")
 
 
 def card(c: Complaint, key: str) -> None:
