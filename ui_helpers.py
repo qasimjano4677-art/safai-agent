@@ -36,6 +36,9 @@ def setup_page(title: str) -> None:
     from ui_splash import show_splash_once
 
     show_splash_once()
+    from ui_theme import apply_theme
+
+    apply_theme()
     llm_gateway.set_session_keys(st.session_state.get("safai_user_keys", {}))
     with st.sidebar:
         st.markdown("### ♻️ Safai Agent")
