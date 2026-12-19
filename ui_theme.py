@@ -53,6 +53,13 @@ h3 { font-size: 1.25rem !important; }
 [data-testid="stSidebar"] { background: #ffffff; border-right: 1px solid var(--mint2); }
 [data-testid="stSidebarNav"] a { border-radius: 12px; }
 [data-testid="stSidebarNav"] a[aria-current="page"] { background: var(--mint2); }
+.stButton button:not([kind="primary"]), .stFormSubmitButton button:not([kind*="primary"]),
+.stLinkButton a, .stDownloadButton button {
+  background: #ffffff !important; color: #0b7a52 !important;
+  border: 2px solid #0f9a68 !important; box-shadow: 0 4px 12px rgba(15,154,104,.12) !important; }
+.stButton button:not([kind="primary"]):hover, .stLinkButton a:hover {
+  background: #e9fbf2 !important; border-color: #0b7a52 !important; }
+.stButton button p, .stLinkButton a p { color: inherit !important; font-weight: 700 !important; }
 code { color: var(--green-d) !important; background: var(--mint) !important; border-radius: 8px; }
 hr { border-color: var(--mint2) !important; }
 iframe { border-radius: 16px; }
