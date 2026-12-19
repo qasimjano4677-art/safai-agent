@@ -12,9 +12,8 @@ from core.utils import normalize_pk_phone
 
 ui.setup_page("Report")
 
-st.title("♻️ Safai Agent")
-st.markdown("##### Report garbage in your area in 1 minute")
-st.caption("📸 Photo → 🤖 AI writes the complaint → 📨 Emailed to the department → 📍 Tracked until cleaned")
+from ui_theme import hero
+hero()
 
 # ---------------------------------------------------------------- 1. photo
 st.subheader("1. Photo")

@@ -64,3 +64,32 @@ iframe { border-radius: 16px; }
 def apply_theme() -> None:
     """Inject the shared theme (call once per page run)."""
     st.markdown(_CSS, unsafe_allow_html=True)
+
+_HERO = """
+<style>
+.safai-hero{position:relative;overflow:hidden;border-radius:22px;padding:28px 24px 26px;margin:4px 0 18px;
+ background:radial-gradient(ellipse at 85% 10%,rgba(74,222,128,.35),transparent 55%),
+ linear-gradient(135deg,#06331f 0%,#0b5a3a 55%,#0f9a68 100%);color:#fff;box-shadow:0 14px 34px rgba(6,51,31,.28)}
+.safai-hero h1{color:#fff!important;font-size:2rem!important;margin:0 0 6px;letter-spacing:.02em}
+.safai-hero h1 span{color:#86efac}
+.safai-hero p{margin:0;color:rgba(255,255,255,.88);font-size:1.02rem}
+.safai-hero .steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.safai-hero .steps b{background:rgba(255,255,255,.12);border:1px solid rgba(134,239,172,.35);
+ border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:600}
+.safai-hero .glow{position:absolute;right:-30px;bottom:-40px;font-size:120px;opacity:.12;animation:heroSpin 18s linear infinite}
+@keyframes heroSpin{to{transform:rotate(360deg)}}
+.safai-foot{margin-top:28px;border-radius:22px;padding:22px 20px;text-align:center;
+ background:linear-gradient(135deg,#06331f,#0b5a3a);color:rgba(255,255,255,.85);font-size:.85rem;line-height:1.6}
+.safai-foot b{color:#86efac}
+</style>
+<div class="safai-hero"><div class="glow">♻</div>
+<h1>♻️ Safai <span>Agent</span></h1>
+<p>Report garbage in your area in 1 minute. AI does the rest.</p>
+<div class="steps"><b>📸 Photo</b><b>🤖 AI complaint</b><b>📨 Emailed</b><b>📍 Tracked until clean</b></div>
+</div>
+"""
+
+
+def hero() -> None:
+    """Dark green header banner for the Report page."""
+    st.markdown(_HERO, unsafe_allow_html=True)
