@@ -33,21 +33,82 @@ def setup_page(title: str) -> None:
     """Page config, logging and the shared sidebar."""
     st.set_page_config(page_title=f"{title} · Safai Agent", page_icon="♻️", layout="centered")
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+    from ui_splash import show_splash_once
+
+    show_splash_once()
+    llm_gateway.set_session_keys(st.session_state.get("safai_user_keys", {}))
     with st.sidebar:
         st.markdown("### ♻️ Safai Agent")
         st.caption("Report garbage in 1 minute. AI writes the complaint, emails the department, "
                    "follows up, and confirms the cleanup.")
+        if llm_gateway.all_unavailable():
+            st.warning("All AI services are busy. Add your own free key below.")
         with st.expander("AI status"):
+            usage = llm_gateway.usage_stats()
             for p in llm_gateway.provider_status():
                 if not p["configured"]:
                     dot, note = "⚪", "not configured"
                 elif p["cooling_down"]:
                     dot, note = "🟡", f"cooling down {p['seconds_left']}s"
                 else:
-                    dot, note = "🟢", f"ready · {p['keys']} key(s)"
+                    dot, note = "🟢", f"ready · {p['keys']} key(s)" + (" · incl. yours" if p["personal_key"] else "")
+                u = usage[p["provider"]]
                 st.markdown(f"{dot} **{p['provider'].title()}**: {note}  \n"
-                            f"<span style='font-size:0.75rem;color:gray'>{html.escape(p['model'])}</span>",
+                            f"<span style='font-size:0.75rem;color:gray'>{html.escape(p['model'])} · "
+                            f"{u['ok']} ok · {u['rate_limited']} limited · {u['failed'] - u['rate_limited']} other errors</span>",
                             unsafe_allow_html=True)
+        with st.expander("🔑 Use your own API key"):
+            own_key_panel("side")
+
+
+GUIDE = """**Get a free key in 2 minutes**
+
+**Gemini (recommended)**
+1. Open [aistudio.google.com/apikey](https://aistudio.google.com/apikey) and sign in with Google.
+2. Click **Create API key** and copy it.
+
+**Groq (alternative)**
+1. Open [console.groq.com/keys](https://console.groq.com/keys) and sign in.
+2. Click **Create API Key** and copy it.
+
+Then paste it below, choose the provider, and press **Test & save**.
+
+🔒 Your key is used only for your own requests during this visit. It is never saved,
+never shown to anyone else, and is forgotten when you close the tab."""
+
+
+def own_key_panel(prefix: str) -> None:
+    """Let a visitor add a personal key (kept only in their own session)."""
+    keys = st.session_state.setdefault("safai_user_keys", {})
+    st.markdown(GUIDE)
+    provider = st.selectbox("Provider", ["gemini", "groq", "openrouter"], key=f"{prefix}_prov",
+                            format_func=str.title)
+    key = st.text_input("API key", type="password", key=f"{prefix}_key", autocomplete="off")
+    c1, c2 = st.columns(2)
+    if c1.button("Test & save", key=f"{prefix}_save", type="primary", width="stretch"):
+        with st.spinner("Testing your key…"):
+            ok, msg = llm_gateway.test_key(provider, key)
+        if ok:
+            keys[provider] = key.strip()
+            llm_gateway.set_session_keys(keys)
+            st.success(msg)
+        else:
+            st.error(msg)
+    if keys and c2.button("Remove my key", key=f"{prefix}_rm", width="stretch"):
+        keys.clear()
+        llm_gateway.set_session_keys({})
+        st.info("Your key was removed.")
+    if keys:
+        st.caption("Active for this visit: " + ", ".join(k.title() for k in keys))
+
+
+def ai_unavailable_help(prefix: str) -> None:
+    """Shown when every AI key (shared and personal) failed."""
+    st.error("🤖 All our free AI services are busy or have reached today's limit.")
+    st.markdown("You can **wait a minute and try again**, or **add your own free key** to continue now. "
+                "Your photo and details are kept, so just press Submit again afterwards.")
+    with st.expander("🔑 Add your own free API key (step by step)", expanded=True):
+        own_key_panel(prefix)
 
 
 def footer() -> None:

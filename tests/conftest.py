@@ -48,6 +48,8 @@ def hermetic(tmp_path, monkeypatch):
 def _reset_all() -> None:
     config.reset_settings_cache()
     llm_gateway.reset_cooldowns()
+    llm_gateway.reset_usage()
+    llm_gateway.set_session_keys({})
     from services import geo, routing, storage
 
     storage.reset_repository_cache()

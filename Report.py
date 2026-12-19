@@ -132,6 +132,8 @@ if result is not None:
         elif code == "NO_LOCATION":
             st.warning(f"📍 {result.user_message}  \nAdd a landmark above or tap 'Use my location', "
                        "then press Submit again (your photo is kept).")
+        elif code == "LLM_UNAVAILABLE":
+            ui.ai_unavailable_help("report")
         else:
             st.error(result.user_message or "Something went wrong.")
 

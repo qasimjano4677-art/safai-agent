@@ -9,7 +9,9 @@ this module imports cleanly with no keys set and tests never touch the network.
 from __future__ import annotations
 
 import base64
+import contextvars
 import functools
+import hashlib
 import json
 import logging
 import re
@@ -103,6 +105,96 @@ def reset_cooldowns() -> None:
     """Clear all provider cooldowns (used by tests)."""
     with _cooldown_lock:
         _cooldowns.clear()
+
+
+# ---------------------------------------------------------------- personal keys (per browser session)
+# A visitor may add their own key when the shared keys are exhausted. It lives only in
+# that visitor's Streamlit session (server memory), is set for the current script run
+# through a ContextVar (so other users' requests never see it), is never logged, never
+# written to disk or the database, and is tried only AFTER the app's own keys.
+_session_keys: contextvars.ContextVar[dict] = contextvars.ContextVar("safai_session_keys", default={})
+
+
+def set_session_keys(keys: Optional[dict]) -> None:
+    """Set the current visitor's own keys, e.g. {"gemini": "..."}. Call at the start of every run."""
+    clean = {p: str(k).strip() for p, k in (keys or {}).items() if p in PROVIDER_ORDER and str(k or "").strip()}
+    _session_keys.set(clean)
+
+
+def _user_slot(provider: str, key: str) -> str:
+    """Cooldown/log name for a visitor key: never contains the key itself."""
+    return f"{provider}:user-{hashlib.sha256(key.encode()).hexdigest()[:8]}"
+
+
+def _key_slots(provider: str, settings: Settings) -> list[tuple[str, str]]:
+    """(slot name, key) pairs to try for a provider: the app's keys first, then the visitor's."""
+    keys = _api_keys(provider, settings)
+    slots = [(_slot_name(provider, i, len(keys)), k) for i, k in enumerate(keys)]
+    own = _session_keys.get().get(provider)
+    if own and own not in keys:
+        slots.append((_user_slot(provider, own), own))
+    return slots
+
+
+# ---------------------------------------------------------------- usage monitoring (process-wide)
+_usage: dict[str, dict] = {}
+_usage_lock = threading.Lock()
+
+
+def _record(provider: str, ok: bool, reason: str = "", personal: bool = False) -> None:
+    with _usage_lock:
+        u = _usage.setdefault(provider, {"ok": 0, "failed": 0, "rate_limited": 0, "personal_ok": 0,
+                                         "last_ok": None, "last_error": None})
+        if ok:
+            u["ok"] += 1
+            u["personal_ok"] += int(personal)
+            u["last_ok"] = time.time()
+        else:
+            u["failed"] += 1
+            u["rate_limited"] += int(reason == "rate_limit")
+            u["last_error"] = reason
+
+
+def usage_stats() -> dict[str, dict]:
+    """Calls since the server started, per provider: ok, failed, rate_limited, personal_ok, last_error."""
+    with _usage_lock:
+        return {p: dict(_usage.get(p, {"ok": 0, "failed": 0, "rate_limited": 0, "personal_ok": 0,
+                                       "last_ok": None, "last_error": None})) for p in PROVIDER_ORDER}
+
+
+def reset_usage() -> None:
+    """Clear usage counters (tests)."""
+    with _usage_lock:
+        _usage.clear()
+
+
+def all_unavailable() -> bool:
+    """True when no key at all (app or visitor) is currently usable."""
+    settings = get_settings()
+    slots = [slot for p in PROVIDER_ORDER for slot, _ in _key_slots(p, settings)]
+    return not slots or all(_seconds_left(slot) > 0 for slot in slots)
+
+
+_TEST_MESSAGES = {
+    "auth": "This key was rejected. Copy it again carefully (no spaces).",
+    "rate_limit": "This key works but has hit its own free limit. Try again later or use another key.",
+    "not_found": "The key works, but the app's model name is not available for it.",
+    "timeout": "The provider did not answer in time. Please try again.",
+    "server": "The provider is having problems right now. Please try again shortly.",
+}
+
+
+def test_key(provider: str, key: str) -> tuple[bool, str]:
+    """Check a visitor's key with one tiny request. Returns (works, message). Never raises."""
+    key = (key or "").strip()
+    if provider not in PROVIDER_ORDER or len(key) < 10:
+        return False, "Please paste a complete API key."
+    settings = get_settings()
+    args = _build_call_args("Reply with the word OK.", None, None, False, 0.0, 64)
+    response, reason = _attempt(provider, _model_for(provider, "text", settings), args, settings, key)
+    if response is not None:
+        return True, "Key works. Your reports will use it whenever the shared keys are busy."
+    return False, _TEST_MESSAGES.get(reason, f"The key did not work ({reason}).")
 
 
 def _classify_error(exc: BaseException) -> str:
@@ -390,25 +482,26 @@ def _run_chain(task: str, call_args: dict, *, only: Optional[str] = None) -> LLM
     providers = (only,) if only else PROVIDER_ORDER
     failures: list[str] = []
     for index, provider in enumerate(providers):
-        keys = _api_keys(provider, settings)
-        if not keys:
+        slots = _key_slots(provider, settings)
+        if not slots:
             failures.append(f"{provider}: not_configured")
             continue
         model = _model_for(provider, task, settings)
-        for key_index, key in enumerate(keys):
-            slot = _slot_name(provider, key_index, len(keys))
+        for key_index, (slot, key) in enumerate(slots):
+            personal = ":user-" in slot
             left = _seconds_left(slot)
             if left > 0:
                 failures.append(f"{slot}: cooling_down ({left}s left)")
                 continue
             response, reason = _attempt(provider, model, call_args, settings, key)
+            _record(provider, response is not None, reason, personal)
             if response is not None:
                 return response
             failures.append(f"{slot}: {reason}")
-            later_keys = [_slot_name(provider, i, len(keys)) for i in range(key_index + 1, len(keys))]
-            _handle_failure(slot, model, reason, later_keys + list(providers[index + 1 :]))
-            if reason in ("not_found", "bad_request"):
-                break  # model problem, not a key problem: other keys would fail the same way
+            later = [name for name, _ in slots[key_index + 1:]] + list(providers[index + 1:])
+            _handle_failure(slot, model, reason, later)
+            if reason in ("not_found", "bad_request") and not personal:
+                break  # model problem, not a key problem: other app keys would fail the same way
     raise AllProvidersFailedError("; ".join(failures))
 
 
@@ -503,14 +596,15 @@ def provider_status() -> list[dict]:
     settings = get_settings()
     status = []
     for provider in PROVIDER_ORDER:
-        keys = _api_keys(provider, settings)
-        lefts = [_seconds_left(_slot_name(provider, i, len(keys))) for i in range(len(keys))]
+        slots = _key_slots(provider, settings)
+        lefts = [_seconds_left(slot) for slot, _ in slots]
         left = min(lefts) if lefts else 0
         status.append(
             {
                 "provider": provider,
-                "configured": bool(keys),
-                "keys": len(keys),
+                "configured": bool(slots),
+                "keys": len(slots),
+                "personal_key": any(":user-" in slot for slot, _ in slots),
                 "cooling_down": left > 0,
                 "seconds_left": left,
                 "model": _model_for(provider, "text", settings),

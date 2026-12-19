@@ -42,7 +42,10 @@ def card(c: Complaint, key: str) -> None:
                 try:
                     updated, check = tracker.resolve_with_photo(c.tracking_id, after.getvalue())
                 except SafaiError as exc:
-                    st.error(exc.user_message)
+                    if exc.code == "LLM_UNAVAILABLE":
+                        ui.ai_unavailable_help(f"track_{key}")
+                    else:
+                        st.error(exc.user_message)
                 else:
                     if updated.status.value == "resolved":
                         st.success(f"🎉 Verified clean! {check.reason}")
