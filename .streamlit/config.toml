@@ -1,4 +1,5 @@
 [server]
+enableStaticServing = true
 maxUploadSize = 10
 
 [theme]

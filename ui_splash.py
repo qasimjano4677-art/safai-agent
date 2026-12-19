@@ -17,7 +17,8 @@ SHOW_SECONDS = 2.8
 
 @lru_cache(maxsize=1)
 def _image_data_url() -> str:
-    """Background photo as a data URL (cached once per server process)."""
+    """Background photo served as a static file (keeps the splash tiny and instant)."""
+    return "app/static/splash.jpg"
     try:
         return "data:image/jpeg;base64," + base64.b64encode(SPLASH_IMAGE.read_bytes()).decode("ascii")
     except OSError:
