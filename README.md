@@ -90,7 +90,7 @@ Free-tier reminders: Streamlit apps sleep when idle (open it 10 minutes before j
 | Role | Owner |
 | --- | --- |
 | M1 PRD + complaint agent + testing | Haleema Sadia |
-| M2 ALLM gateway + config | Kashaf ul Eman |
-| M3 Agent 1 reporting agent | Ahmad Shayan |
+| M2 LLM gateway + config | Kashaf ul Eman |
+| M3 reporting agent | Ahmad Shayan |
 | M4 Didn't participated | Eman |
 | M5 Lead: UI + pipeline + integration + tracking agent + v1.1 end-to-end loop | Muhammad Qasim Ali |
